@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="text-center">
+    <h1>Welcome to Feedback Management System</h1>
+    <p class="lead">Submit feedback and let admin review it.</p>
+    {% if user.is_authenticated %}
+        <a href="{% url 'submit_feedback' %}" class="btn btn-primary mt-3">Give Feedback</a>
+    {% else %}
+        <a href="{% url 'login' %}" class="btn btn-primary mt-3">Login to Continue</a>
+    {% endif %}
+</div>
+{% endblock %}
